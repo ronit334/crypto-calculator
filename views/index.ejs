@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/index.css">
+   </head>
+<body>
+    <header>
+        <div>
+            <h1>
+                CRYPCAL
+            </h1>
+        </div>
+    </header>
+    <hr>
+    <section>
+        <div class="left">
+            <ul>
+                
+            </ul>
+        </div>
+
+       <div class="calculator">
+        <div class="select">
+            <select name="position" id="position">
+                <option value="long">long</option>
+                <option value="short">short</option>
+            </select>
+<select id="crypto-coin" name="coin">
+  <option value="BTCUSDT">btc</option>
+  <option value="SOLUSDT">sol</option>
+  <option value="ETHUSDT">eth</option>
+</select></div>
+
+<select id="leverage" name="leverage" oninput="ke()">
+<option value="1">1x</option>
+<option value="2">2x</option>
+<option value="3">3x</option>
+
+</select>
+ <div class="price">
+    
+    <input id='price' type="number" name="price" oninput="ke()" placeholder="amount"> </div>
+
+
+
+        <div class="exitprice">
+           
+    <input id='event' type="number" name="name" oninput="ke()" placeholder="exit price"> 
+    <div class="rate">
+        hjhjghjg
+    </div>
+</div>
+
+<div>
+    <table>
+<tr>
+    <td>
+        liquidation:
+    </td>
+    <td class="liquidationvalue">
+        0
+    </td>
+</tr>
+<tr>
+    <td>
+        cost:
+    </td>
+    <td class="costvalue">
+        0
+    </td>
+</tr></table>
+
+
+
+</div>
+    </div>
+    </section>
+
+        
+    <script>
+   
+        let za=0
+let n=['btcusdt','solusdt','ethusdt','xrpusdt','adausdt','dogeusdt','trumpusdt']
+for(let e=0;e<n.length;e++)
+{
+    let s=document.createElement('li')
+  
+    document.getElementsByTagName('ul')[0].appendChild(s)
+    let z=document.createElement('h5')
+    let ron=document.createElement('p')
+      z.className=n[e].toUpperCase()
+        ron.className=n[e].toUpperCase()
+      
+    s.appendChild(z)
+    s.appendChild(ron)
+}
+
+n=n.join('@trade/')
+n=n+'@trade'
+
+// Connect to Binance WebSocket (stream for live trades/ticker)
+const ws = new WebSocket('wss://stream.binance.com:9443/stream?streams='+`${n}`);
+
+// When connection opens
+ws.onopen=(event) => {
+  console.log('WebSocket connected');
+
+  // Subscribe to BTC/USDT ticker updates
+
+   ws.send(JSON.stringify({
+    method: "GET_PROPERTY",
+    params: ["combined"],
+    id: 1
+  }));
+};
+
+// When messages are received
+ws.onmessage=(event) => {
+  const json = JSON.parse(event.data);
+
+  // json.e exists for live ticker updates
+
+    const symbol = json.data.s;       // symbol, e.g., BTCUSDT
+    const price = json.data.p; 
+    za=price
+  let z= document.getElementsByClassName(symbol)[0].innerHTML=symbol
+  document.getElementsByClassName(symbol)[1].innerHTML=price};
+ 
+const wss = new WebSocket("ws://localhost:8080");
+
+wss.onopen = function (event) {
+   
+        };
+let nums=''
+
+function ke()
+{position=document.getElementById('position').value
+    price=document.getElementById('price').value
+event=document.getElementById('event').value
+leverage=document.getElementById('leverage').value
+console.log(typeof(price))
+if(price.length>0 && leverage.length>0 && event.length>0)
+     wss.send(JSON.stringify({'position':document.getElementById('position').value,'name':document.getElementById("crypto-coin").value,'price':document.getElementById('price').value,'leverage':document.getElementById('leverage').value,'take':document.getElementById('event').value}))
+    
+  
+}
+
+        wss.onmessage = function (event) {
+            a=JSON.parse(event.data)
+            console.log(typeof(a['a']))
+          document.getElementsByClassName("rate")[0].innerHTML=(a['a'].toFixed(2))
+          document.getElementsByClassName("liquidationvalue")[0].innerHTML=(a['liquidation'].toFixed(2))
+        document.getElementsByClassName("costvalue")[0].innerHTML=(a['cost'].toFixed(2))
+        };
+  
+  
+    
+    
+    
+    
+  
+
+
+
+    </script>
+</body>
+</html>
